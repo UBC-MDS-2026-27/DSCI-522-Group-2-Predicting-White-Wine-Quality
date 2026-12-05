@@ -181,6 +181,21 @@ def main(raw_data, data_to, seed):
             f"mean={quality_mean:.2f}, std={quality_std:.2f}."
             )
 
+    # Check 10: target-feature correlations
+    features = train_data.drop(columns="quality")
+    target_correlations = features.corrwith(train_data["quality"]).abs()
+
+    anomalous_target_correlations = target_correlations[
+        # Absolute correlations of 0.9 or greater may indicate target leakage.
+        target_correlations >= 0.9
+    ]
+
+    if not anomalous_target_correlations.empty:
+        raise click.ClickException(
+            "Features are too strongly correlated with quality: "
+            f"{anomalous_target_correlations.round(3).to_dict()}."
+        )
+
 
     os.makedirs(data_to, exist_ok=True)
     train_data.to_csv(
