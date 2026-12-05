@@ -170,6 +170,18 @@ def main(raw_data, data_to, seed):
         stratify=wine_data["quality"],
     )
 
+    # Check 9: target distribution
+    # The quality score should be centred around the middle of its 0--10 scale
+    # and retain a non-trivial spread after the stratified split.
+    quality_mean = train_data["quality"].mean()
+    quality_std = train_data["quality"].std()
+    if not (5.0 <= quality_mean <= 7.0 and 0.5 <= quality_std <= 1.5):
+        raise click.ClickException(
+            "Unexpected quality distribution in the training data: "
+            f"mean={quality_mean:.2f}, std={quality_std:.2f}."
+            )
+
+
     os.makedirs(data_to, exist_ok=True)
     train_data.to_csv(
         os.path.join(data_to, "white-wine-training-data.csv"), index=False
