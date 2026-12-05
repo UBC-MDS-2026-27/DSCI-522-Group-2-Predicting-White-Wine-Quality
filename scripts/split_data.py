@@ -14,6 +14,7 @@ import click
 import pandas as pd
 import pandera.pandas as pa
 from sklearn.model_selection import train_test_split
+from itertools import combinations
 
 
 # Plausible value ranges for white wine measurements.
@@ -195,6 +196,25 @@ def main(raw_data, data_to, seed):
             "Features are too strongly correlated with quality: "
             f"{anomalous_target_correlations.round(3).to_dict()}."
         )
+
+    # Check 11: feature-feature correlations
+    feature_correlations = features.corr().abs()
+
+    anomalous_feature_correlations = {}
+
+    for first_feature, second_feature in combinations(features.columns, 2):
+        correlation = feature_correlations.loc[first_feature, second_feature]
+        
+        # Correlations of 0.9 or greater may indicate duplicated or derived features.
+        if correlation >= 0.9:
+            feature_pair = f"{first_feature} / {second_feature}"
+            anomalous_feature_correlations[feature_pair] = round(correlation, 3)
+
+        if anomalous_feature_correlations:
+            raise click.ClickException(
+                "Feature pairs are too strongly correlated: "
+                f"{anomalous_feature_correlations}."
+            )
 
 
     os.makedirs(data_to, exist_ok=True)
