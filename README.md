@@ -47,12 +47,49 @@ The container lets you log in with this key. If you skip this step, Docker makes
 docker compose pull
 ```
 
-### 3. Run the analysis and render the report
+### 3. Run the analysis scripts
+ 
+Run these five scripts **in order** from the root of the repository. Each script reads the files the previous one wrote. Each command runs in the container and removes it when it finishes (`--rm`), so there is nothing to stop afterwards. The first script needs an internet connection.
+ 
+**1. Download the data** (writes the raw files, including `winequality-white.csv`, to `data/raw/`):
+ 
+```bash
+docker compose run --rm analysis-env uv run python scripts/download_data.py --url "https://archive.ics.uci.edu/static/public/186/wine+quality.zip" --write-to data/raw
+```
+ 
+**2. Validate the data and split it into training and test sets** (writes to `data/processed/`; stops with an error if a validation check fails):
+ 
+```bash
+docker compose run --rm analysis-env uv run python scripts/split_data.py --raw-data data/raw/winequality-white.csv --data-to data/processed --seed 522
+```
+ 
+**3. Exploratory data analysis** (writes figures to `results/figures/` and tables to `results/tables/`):
+ 
+```bash
+docker compose run --rm analysis-env uv run python scripts/eda.py --training-data data/processed/white-wine-training-data.csv --figure-to results/figures --table-to results/tables
+```
+ 
+**4. Compare the models by cross-validation and fit the random forest** (writes the model to `results/models/` and the comparison table to `results/tables/`):
+ 
+```bash
+docker compose run --rm analysis-env uv run python scripts/fit_wine_quality_model.py --training-data data/processed/white-wine-training-data.csv --model-to results/models --table-to results/tables --seed 522
+```
+ 
+**5. Evaluate the model on the test data** (writes the test performance table to `results/tables/`):
+ 
+```bash
+docker compose run --rm analysis-env uv run python scripts/evaluate_wine_quality_model.py --training-data data/processed/white-wine-training-data.csv --test-data data/processed/white-wine-test-data.csv --model-from results/models/random_forest_model.pickle --table-to results/tables
+```
+ 
+Run `docker compose run --rm analysis-env uv run python scripts/<script name>.py --help` to see all the arguments of a script.
+ 
+### 4. Render the report
+
 ```bash
 docker compose run --rm analysis-env uv run quarto render analysis/white-wine-quality.qmd
 ```
 
-Rendering runs the whole analysis from scratch: it downloads the data again from the UCI Machine Learning Repository (so you need an internet connection), and overwrites the files in white-wine-quality_files. The rendered report is written to analysis/white-wine-quality.html, replacing the versions in this repository. Because of --rm, the container is removed by itself when the render finishes, so there is nothing to stop afterwards.
+The report only displays the figures and tables saved by the scripts above, so run all five scripts first. Then render it:
 
 ## Contributing
 
