@@ -26,8 +26,8 @@ We run the analysis in a Docker container, so the same software and package vers
 If it is your first time running this project, install and launch [Docker](https://www.docker.com/get-started/), then clone this repository and move into it:
 
 ```bash
-git clone https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-White-Wine-Quality.git
-cd DSCI-522-Predicting-White-Wine-Quality
+git clone https://github.com/UBC-MDS-2026-27/DSCI-522-Group-2-Predicting-White-Wine-Quality
+cd DSCI-522-Group-2-Predicting-White-Wine-Quality
 ```
 Run all the commands below from the root of this repository.
 
