@@ -36,4 +36,23 @@ def correlations_with_target(data, target):
       Predictor  Pearson correlation with quality
     0   alcohol                          0.981981
     """
-    pass
+    if not isinstance(data, pd.DataFrame):
+        raise TypeError("data must be a pandas DataFrame.")
+    if data.empty:
+        raise ValueError("data has no rows.")
+    if target not in data.select_dtypes(include="number").columns:
+        raise ValueError(f"{target} is not a numeric column of data.")
+    features = data.drop(columns=target).select_dtypes(include="number").columns
+    if len(features) == 0:
+        raise ValueError("data has no numeric feature.")
+
+    # correlate each feature with the target, from most negative to most positive
+    return (
+        data[[*features, target]]
+        .corr()[target]
+        .drop(target)
+        .sort_values()
+        .rename(f"Pearson correlation with {target}")
+        .rename_axis("Predictor")
+        .reset_index()
+    )
