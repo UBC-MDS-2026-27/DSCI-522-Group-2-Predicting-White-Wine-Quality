@@ -59,3 +59,25 @@ def test_saves_only_the_named_file_and_returns_its_path(serve, tmp_path):
 
 def test_creates_missing_folder(serve, tmp_path):
     serve(make_zip({"white.csv": "3;4\n"}))
+    directory = tmp_path / "new" / "folder"
+    download_zip("https://example.com/wine.zip", "white.csv", str(directory))
+    assert (directory / "white.csv").exists()
+
+
+# Edge cases
+
+
+def test_finds_file_in_a_subfolder_of_the_archive(serve, tmp_path):
+    serve(make_zip({"inner/white.csv": "3;4\n"}))
+    path = download_zip("https://example.com/wine.zip", "white.csv", str(tmp_path))
+    # saved directly in the folder, without the archive's subfolder
+    assert path == str(tmp_path / "white.csv")
+
+
+# Errors
+
+
+def test_missing_file_raises_error(serve, tmp_path):
+    serve(make_zip({"red.csv": "1;2\n"}))
+    with pytest.raises(ValueError, match="has no file white.csv"):
+        download_zip("https://example.com/wine.zip", "white.csv", str(tmp_path))
