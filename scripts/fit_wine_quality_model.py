@@ -8,15 +8,14 @@ training data.
 
 import os
 import pickle
+import sys
 
 import click
 import pandas as pd
-from sklearn.dummy import DummyRegressor
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.linear_model import LinearRegression
 from sklearn.model_selection import KFold, cross_validate
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import StandardScaler
+
+sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
+from src.build_regression_models import build_regression_models
 
 
 @click.command()
@@ -51,22 +50,7 @@ def main(training_data, model_to, table_to, seed):
     X_train = train_data.drop(columns="quality")
     y_train = train_data["quality"]
 
-    models = {
-        "Mean baseline": DummyRegressor(strategy="mean"),
-        # scale inside the pipeline (each cross-validation fold is scaled)
-        "Linear regression": Pipeline(
-            [
-                ("standardize", StandardScaler()),
-                ("model", LinearRegression()),
-            ]
-        ),
-        # no scaling needed for random forest
-        "Random forest": RandomForestRegressor(
-            n_estimators=500,
-            random_state=seed,
-            n_jobs=1,
-        ),
-    }
+    models = build_regression_models(seed)
 
     cross_validation = KFold(n_splits=5, shuffle=True, random_state=seed)
 
