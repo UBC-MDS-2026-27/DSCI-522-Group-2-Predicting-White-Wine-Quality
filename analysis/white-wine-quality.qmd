@@ -13,7 +13,7 @@ import pandas as pd
 
 # Summary
 
-The purpose of this assignment is to predict the quality of white based on its chemical properties using regression. Specifically, we will be using a mean baseline model, a linear regression model, and a random forest regression model to predict the quality of white wine based on 11 physiochemical predictors. Our forest regression model performed the best, achieving the lowest Root Mean Squared Error (RMSE) of 0.626. Using 3,918 wine observations, majority wines were rated a 6 (1758 wines) and 9 was the least common rating, with only 4 observations.
+In this project, the question we are answering is whether the quality of white wine can be predicted from its physicochemical properties using regression. We compared three models: a mean baseline, a linear regression model, and a random forest regression model, each using 11 physiochemical predictors. The training data contained 3,918 wines. Most were rated 6 (1758 wines), and 9 was the rarest rating, with only 4 wines. The random forest model performed best in 5-fold cross-validation, with a root mean squared error (RMSE) of 0.626, compared with 0.750 for linear regression and 0.885 for the mean baseline. On the test set, it achieved an RMSE of 0.591 and a mean absolute error (MAE) or 0.419, meaning its predictions were off by about 0.419 points on the 0-10 quality scale on average. Because physicochemical tests are cheaper, faster, and more objective than expert tasting panels, a model like this could help wine producers screen and monitor quality. It does predict less reliably for very low and very high scores, but this is more rare in the data. 
 
 # Introduction
 
@@ -48,7 +48,7 @@ Based on its lowest cross-validated RMSE and MAE, we selected the random forest 
 After fitting the selected random forest model on the full training data, we evaluated it once using the held-out test data. We calculated RMSE and MAE. RMSE measures prediction error while placing greater weight on larger errors, whereas MAE represents the average absolute difference between predicted and observed quality scores. For context, we also evaluated the pre-specified mean baseline model on the same held-out test data.
 
 
-## Results & Discussion
+## Results
 
 To assess the quality of the training data, we examined its size, number of predictor variables, missing values, and exact duplicate rows.
 
