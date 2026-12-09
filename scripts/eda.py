@@ -6,6 +6,11 @@ figures of the quality score distribution and those correlations.
 """
 
 import os
+import sys
+
+sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
+from src.correlations_with_target import correlations_with_target
+
 
 import click
 import matplotlib
@@ -79,15 +84,8 @@ def main(training_data, figure_to, table_to):
     )
     plt.close()
 
-    # Pearson correlation of each feature with quality (linear association only)
-    correlation_table = (
-        train_data.corr(numeric_only=True)["quality"]
-        .drop("quality")
-        .sort_values()
-        .rename("Pearson correlation with quality")
-        .rename_axis("Predictor")
-        .reset_index()
-    )
+    correlation_table = correlations_with_target(train_data, target="quality")
+    
     correlation_table.to_csv(
         os.path.join(table_to, "quality_correlations.csv"), index=False
     )
