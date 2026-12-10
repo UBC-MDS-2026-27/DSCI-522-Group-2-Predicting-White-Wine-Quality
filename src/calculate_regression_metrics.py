@@ -20,8 +20,8 @@ def calculate_regression_metrics(y_true, y_pred):
     Raises
     ------
     ValueError
-        If the inputs are empty, have different lengths,
-        or contain invalid numerical values.
+        If the inputs fail scikit-learn's input validation,
+        such as when they have different lengths.
 
     Examples
     --------
