@@ -43,6 +43,7 @@ results/tables/test_performance.csv: \
 # Render the Quarto report using the generated tables and figures
 analysis/white-wine-quality.html: \
     analysis/white-wine-quality.qmd \
+    analysis/references.bib \
     results/tables/training_overview.csv \
     results/tables/quality_counts.csv \
     results/tables/quality_correlations.csv \
