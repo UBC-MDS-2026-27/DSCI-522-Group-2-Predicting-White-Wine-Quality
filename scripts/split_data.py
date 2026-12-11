@@ -9,6 +9,9 @@ before it is split (see the "VALIDATION" comment below).
 
 import os
 import sys
+
+sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
+
 import warnings
 
 import click
