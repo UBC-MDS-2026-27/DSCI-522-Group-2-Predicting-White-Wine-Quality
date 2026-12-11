@@ -31,7 +31,7 @@ cd DSCI-522-Group-2-Predicting-White-Wine-Quality
 ```
 Run all the commands below from the root of this repository.
 
-### 1. Make an ssh key
+### 1. Make an ssh key and set up Git
 
 If you don't have an ssh key yet, make one and press Enter at each question:
 
@@ -41,54 +41,61 @@ ssh-keygen -t ed25519
 
 The container lets you log in with this key. If you skip this step, Docker makes a folder named ~/.ssh/id_ed25519.pub instead, and connecting to the container over ssh fails until you delete that folder and make the key.
 
+The container also uses your Git settings. Check that Git knows your name:
+
+```bash
+git config --global user.name
+```
+
+If it prints nothing, set your name and email:
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+```
+
+If you skip this step and do not have Git settings yet, Docker can make a folder named `~/.gitconfig` instead, and Git cannot save your settings until you delete that folder.
+
 ### 2. Download the image
 
 ```bash
 docker compose pull
 ```
 
-### 3. Run the analysis scripts
+### 3. Run the analysis
  
-Run these five scripts **in order** from the root of the repository. Each script reads the files the previous one wrote. Each command runs in the container and removes it when it finishes (`--rm`), so there is nothing to stop afterwards. The first script needs an internet connection.
- 
-**1. Download the data** (writes the raw files, including `winequality-white.csv`, to `data/raw/`):
- 
-```bash
-docker compose run --rm analysis-env uv run python scripts/download_data.py --url "https://archive.ics.uci.edu/static/public/186/wine+quality.zip" --write-to data/raw
-```
- 
-**2. Validate the data and split it into training and test sets** (writes to `data/processed/`; stops with an error if a validation check fails):
- 
-```bash
-docker compose run --rm analysis-env uv run python scripts/split_data.py --raw-data data/raw/winequality-white.csv --data-to data/processed --seed 522
-```
- 
-**3. Exploratory data analysis** (writes figures to `results/figures/` and tables to `results/tables/`):
- 
-```bash
-docker compose run --rm analysis-env uv run python scripts/eda.py --training-data data/processed/white-wine-training-data.csv --figure-to results/figures --table-to results/tables
-```
- 
-**4. Compare the models by cross-validation and fit the random forest** (writes the model to `results/models/` and the comparison table to `results/tables/`):
- 
-```bash
-docker compose run --rm analysis-env uv run python scripts/fit_wine_quality_model.py --training-data data/processed/white-wine-training-data.csv --model-to results/models --table-to results/tables --seed 522
-```
- 
-**5. Evaluate the model on the test data** (writes the test performance table to `results/tables/`):
- 
-```bash
-docker compose run --rm analysis-env uv run python scripts/evaluate_wine_quality_model.py --training-data data/processed/white-wine-training-data.csv --test-data data/processed/white-wine-test-data.csv --model-from results/models/random_forest_model.pickle --table-to results/tables
-```
- 
-Run `docker compose run --rm analysis-env uv run python scripts/<script name>.py --help` to see all the arguments of a script.
- 
-### 4. Render the report
-
-The report only displays the figures and tables saved by the scripts above, so run all five scripts before rendering it.
+The `Makefile` runs the complete analysis with one command inside the container:
 
 ```bash
-docker compose run --rm analysis-env uv run quarto render analysis/white-wine-quality.qmd
+docker compose run --rm analysis-env make all
+```
+
+This command downloads the data from the UCI Machine Learning Repository, validates and splits the data into training and test sets, creates exploratory figures and tables, fits and evaluates the models, renders the report, and publishes the report to `docs/index.html`.
+
+The first run needs an internet connection to download the data. Because of `--rm`, the container is removed automatically when the command finishes.
+
+Make reruns only the steps whose input data or scripts have changed. If you run `make all` again without changing anything, Make reports that there is nothing to do.
+ 
+### 4. Start again from scratch
+
+To delete pipeline outputs while preserving the published report in `docs/`, run:
+
+```bash
+docker compose run --rm analysis-env make clean
+```
+
+Then rerun the complete analysis:
+
+```bash
+docker compose run --rm analysis-env make all
+```
+
+### 5. Run the tests
+
+The reusable functions in `src/` are tested with pytest. To run all tests in the container, use:
+
+```bash
+docker compose run --rm analysis-env uv run python -m pytest
 ```
 
 ## Contributing
@@ -97,9 +104,9 @@ Want to change the analysis, add a package, or update the published report? See 
 
 ## Dependencies
 
-Docker
-
-The image is built from the Dockerfile in this repository. It installs Quarto, uv, and Python with the packages listed in pyproject.toml (exact versions are locked in uv.lock).
+- [Docker](https://www.docker.com/)
+- GNU Make
+- The image is built from the [Dockerfile](Dockerfile) in this repository. It installs Quarto, GNU Make, uv, and Python with the packages listed in [pyproject.toml](pyproject.toml). Exact package versions are locked in [uv.lock](uv.lock).
 
 ## AI Use Statement
 
