@@ -10,4 +10,6 @@
 
 ## Fixes from earlier feedback (Milestone 1 - 4)
 - **Peer review (reviewer: @christaingabire):** Generated data and analysis outputs were tracked in Git. Updated `.gitignore` and removed 15 generated files from Git tracking while preserving local copies and the `docs/` directory required for GitHub Pages. ([#115](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-2-Predicting-White-Wine-Quality/pull/115))
+- **Peer review (reviewer: @Bodie946):** The Makefile was missing `src/calculate_regression_metrics.py` as a prerequisite for model evaluation. Updated the Makefile to include all newly refactored functions as dependencies and verified that changes to these functions correctly trigger the rebuilding of affected pipeline stages. ([#117](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-2-Predicting-White-Wine-Quality/pull/117))
+
 

@@ -18,6 +18,8 @@ import click
 import pandas as pd
 import pandera.pandas as pa
 from sklearn.model_selection import train_test_split
+
+sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
 from src.correlations import find_high_correlations
 
 
