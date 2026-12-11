@@ -30,8 +30,10 @@ To approach this problem, we used the white wine portion of the Wine Quality dat
 The data set studied in this assignment consists of white wine ratings based off 11 physicochemical properties. The dataset can be found [here](https://archive.ics.uci.edu/dataset/186/wine+quality)
 
 The data was downloaded from the UCI Machine Learning Repository by `scripts/download_data.py`. 
-We then loaded the raw white wine data and validated it with `scripts/split_data.py` (checking, for example, column names, data types, missing values, value ranges, duplicate rows and correlations) before splitting it into training and test sets.
-The validation checks stop the analysis with an error if the data are malformed (duplicate rows only trigger a warning, because we retain them). We used a fixed random seed to make the split reproducible and stratified by quality score to preserve its distribution in both data sets.
+We then loaded the raw white wine data and validated it with `scripts/split_data.py` before splitting it into training and test sets. These pre-split checks covered column names, data types, missing values, value ranges, duplicate rows, and whether the quality score had at least two distinct values. The validation checks stop the analysis with an error if the data are malformed (duplicate rows only trigger a warning, because we retain them).
+
+We used a fixed random seed to make the split reproducible and stratified by quality score to preserve its distribution in both data sets. After the split, we checked the training data only for an expected quality-score distribution, excessively strong target-feature correlations, and excessively strong feature-feature correlations. Thus, the held-out test data were not used in either correlation check.
+
 All the figures and tables below were saved by the analysis scripts in the `results/` folder, and this report only displays them.
 
 
