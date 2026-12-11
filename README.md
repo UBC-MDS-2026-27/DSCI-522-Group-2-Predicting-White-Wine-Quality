@@ -85,11 +85,11 @@ Run `docker compose run --rm analysis-env uv run python scripts/<script name>.py
  
 ### 4. Render the report
 
+The report only displays the figures and tables saved by the scripts above, so run all five scripts before rendering it.
+
 ```bash
 docker compose run --rm analysis-env uv run quarto render analysis/white-wine-quality.qmd
 ```
-
-The report only displays the figures and tables saved by the scripts above, so run all five scripts first. Then render it:
 
 ## Contributing
 
