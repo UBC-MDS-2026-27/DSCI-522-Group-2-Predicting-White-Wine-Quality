@@ -134,7 +134,7 @@ No additional AI instruction files were used.
 This project uses the following licenses:
 
 - Project source code: [MIT License](LICENSE.md)
-- Project Report: [Creative Commons Attribution 4.0 International (CC BY-NC-ND 4.0)](LICENSE.md)
+- Project Report: [Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)](LICENSE.md)
 
 See [LICENSE.md](LICENSE.md) for additional information.
 
