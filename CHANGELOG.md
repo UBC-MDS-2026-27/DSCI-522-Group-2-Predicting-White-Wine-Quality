@@ -9,7 +9,7 @@
 
 ## Fixes from earlier feedback (Milestone 1 - 4)
 
-- **TA, Milestone 2:** Incorrect repository link in README.md - corrected the repository URL to point to the appropriate GitHub repository. ([#86] (https://github.com/UBC-MDS-2026-27/DSCI-522-Group-2-Predicting-White-Wine-Quality/pull/86))
+- **TA, Milestone 2:** Incorrect repository link in README.md - corrected the repository URL to point to the appropriate GitHub repository. ([#86](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-2-Predicting-White-Wine-Quality/pull/86))
 
 - **TA, Milestone 2:** An unnecessary file was committed to the analysis/ directory - removed the unnecessary file to keep the project directory organized and avoid including unrelated files in the repository. ([#119](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-2-Predicting-White-Wine-Quality/pull/119))
 
